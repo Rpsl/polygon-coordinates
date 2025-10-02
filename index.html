@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Image Annotation</title>
+        <style>
+            body {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px;
+                margin: 0;
+                font-family: Arial, sans-serif;
+            }
+            #image-container {
+                position: relative;
+            }
+            #uploaded-image {
+                max-width: 100%;
+                max-height: 80vh;
+                border: 1px solid #ccc;
+            }
+            #polygon-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                pointer-events: none;
+            }
+            .dot {
+                position: absolute;
+                width: 8px;
+                height: 8px;
+                background-color: red;
+                border-radius: 50%;
+            }
+            #reset-btn {
+                margin-top: 20px;
+                padding: 10px 20px;
+                background-color: #007bff;
+                color: white;
+                border: none;
+                cursor: pointer;
+                font-size: 16px;
+            }
+            #coordinates {
+                margin-top: 20px;
+                width: 100%;
+                max-width: 600px;
+                border: 1px solid #ccc;
+                padding: 10px;
+                background-color: #f9f9f9;
+                font-family: monospace;
+            }
+        </style>
+    </head>
+    <body>
+        <form
+            id="image-form"
+            onsubmit="return false;"
+            style="margin-bottom: 20px"
+        >
+            <input type="file" id="file-input" accept="image/*" />
+            <input
+                type="text"
+                id="url-input"
+                placeholder="Enter image URL"
+                style="width: 300px"
+            />
+            <button type="button" id="load-button">Load Image</button>
+        </form>
+        <div id="image-container">
+            <canvas id="polygon-overlay"></canvas>
+            <img id="uploaded-image" src="" alt="Uploaded Image" />
+        </div>
+        <button id="reset-btn">Reset</button>
+        <div id="coordinates">
+            <strong>Region Coordinates:</strong>
+            <pre id="coordinates-json">No points yet.</pre>
+        </div>
+
+        <script src="app.js"></script>
+    </body>
+</html>
